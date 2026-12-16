@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ci-example" tests="12" failures="5" errors="2" time="45.2">
+  <testcase name="should login with valid credentials" classname="auth.test.js" time="2.1">
+  </testcase>
+  <testcase name="should reject invalid password" classname="auth.test.js" time="1.8">
+  </testcase>
+  <testcase name="should create user" classname="api.test.js" time="3.5">
+    <failure message="connect ECONNREFUSED 127.0.0.1:5432" type="Error">
+      Error: connect ECONNREFUSED 127.0.0.1:5432
+        at TCPConnectWrap.afterConnect [as oncomplete] (net.js:1141:16)
+    </failure>
+  </testcase>
+  <testcase name="should update user" classname="api.test.js" time="2.9">
+    <failure message="connect ECONNREFUSED 127.0.0.1:5432" type="Error">
+      Error: connect ECONNREFUSED 127.0.0.1:5432
+        at TCPConnectWrap.afterConnect [as oncomplete] (net.js:1141:16)
+    </failure>
+  </testcase>
+  <testcase name="should delete user" classname="api.test.js" time="2.2">
+    <failure message="connect ECONNREFUSED 127.0.0.1:5432" type="Error">
+      Error: connect ECONNREFUSED 127.0.0.1:5432
+        at TCPConnectWrap.afterConnect [as oncomplete] (net.js:1141:16)
+    </failure>
+  </testcase>
+  <testcase name="should list users" classname="api.test.js" time="1.5">
+    <failure message="connect ECONNREFUSED 127.0.0.1:5432" type="Error">
+      Error: connect ECONNREFUSED 127.0.0.1:5432
+        at TCPConnectWrap.afterConnect [as oncomplete] (net.js:1141:16)
+    </failure>
+  </testcase>
+  <testcase name="should handle timeout" classname="network.test.js" time="30.1">
+    <error message="Timeout of 30000ms exceeded" type="TimeoutError">
+      TimeoutError: Timeout of 30000ms exceeded
+        at Test.Runnable (node_modules/mocha/lib/runnable.js:440:21)
+    </error>
+  </testcase>
+  <testcase name="should retry on failure" classname="network.test.js" time="30.5">
+    <error message="Timeout of 30000ms exceeded" type="TimeoutError">
+      TimeoutError: Timeout of 30000ms exceeded
+        at Test.Runnable (node_modules/mocha/lib/runnable.js:440:21)
+    </error>
+  </testcase>
+  <testcase name="should validate schema" classname="schema.test.js" time="0.8">
+  </testcase>
+  <testcase name="should parse JSON" classname="schema.test.js" time="0.6">
+  </testcase>
+  <testcase name="should handle empty response" classname="schema.test.js" time="0.4">
+  </testcase>
+  <testcase name="should check permissions" classname="auth.test.js" time="1.2">
+    <failure message="expected 200 to equal 403" type="AssertionError">
+      AssertionError: expected 200 to equal 403
+        at Context.it (auth.test.js:45:12)
+    </failure>
+  </testcase>
+</testsuite>
