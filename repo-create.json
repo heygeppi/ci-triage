@@ -1,0 +1,8 @@
+{
+  "name": "ci-triage",
+  "description": "Test minimal 7 jours : clustering naïf échecs JUnit vers causes racines. Script Node.js zero-dep. MVP si validé.",
+  "private": false,
+  "has_issues": true,
+  "has_wiki": false,
+  "has_projects": false
+}

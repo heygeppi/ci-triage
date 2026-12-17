@@ -1,0 +1,4 @@
+{
+  "title": "[TEST] Je veux tester ci-triage pour mon projet",
+  "body": "## Ton contexte CI\n\n- **Plateforme CI** : GitHub Actions / GitLab CI / Azure Pipelines / Jenkins / autre : ____\n- **Format de logs** : JUnit XML / Playwright JSON / TRX / autre : ____\n- **Nombre de tests par run** : ____\n- **Exemple d'échec récurrent** (message, type, fréquence) : ____\n\n## Ce que tu attendrais de ci-triage\n\n- [ ] Clustering par message d'erreur normalisé\n- [ ] Clustering par type d'erreur\n- [ ] Sortie SARIF pour intégration CI\n- [ ] Gate CI (exit code 1 si nouveaux clusters)\n- [ ] Autre : ____\n\n## Contact (optionnel)\n\n- Email public ou GitHub : ____\n\n---\n\n*Ce test de 7 jours est validé si ≥5 clones + 1 retour qualitatif (issue « je veux tester » OU commentaire dev.to pertinent). Sinon, abandon de l'hypothèse.*"
+}
