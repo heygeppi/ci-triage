@@ -17,10 +17,39 @@ Les outils existants font de la **détection** (flaky vs stable) mais PAS de **c
 - **Clustering naïf** : normalise les messages (timestamps → `<TIMESTAMP>`, IPs → `<IP>`, chemins → `<PATH>`, IDs → `<HEX>`, nombres → `<N>`) + regroupe par message normalisé + type
 - Sortie : tableau clusters triés par fréquence (cause probable, nb tests, fichiers, extrait log) + JSON
 
-## Installation
+## Usage GitHub Action (recommandé)
+
+Ajoute cette étape dans ton workflow `.github/workflows/ci.yml` **après** le step qui génère ton JUnit XML :
+
+```yaml
+- name: Triage des échecs CI
+  uses: heygeppi/ci-triage@v0.1.0
+  with:
+    junit-file: 'junit.xml'  # Chemin vers ton JUnit XML
+    output-format: 'all'     # table, json, sarif, all (défaut: all)
+    fail-on-new-clusters: 'false'  # Mode gate : exit 1 si nouveaux clusters
+```
+
+**Outputs disponibles :**
+- `clusters-count` : nombre de clusters détectés
+- `total-failures` : nombre total d'échecs
+- `sarif-file` : chemin vers le fichier SARIF généré
+
+**Mode gate (détection de nouvelles causes racines) :**
+```yaml
+- name: Triage avec gate
+  uses: heygeppi/ci-triage@v0.1.0
+  with:
+    junit-file: 'junit.xml'
+    fail-on-new-clusters: 'true'
+    baseline-path: '.ci-triage/baseline.json'
+```
+
+Le mode gate compare les clusters détectés à la baseline. Si de nouvelles causes racines apparaissent → exit code 1. La baseline est sauvegardée dans `.ci-triage/baseline.json` (à committer).
+
+## Installation directe (CLI)
 
 ```bash
-# Pas de package npm pour ce test — utilisation directe
 git clone https://github.com/heygeppi/ci-triage
 cd ci-triage
 node ci-triage.js chemin/vers/junit.xml

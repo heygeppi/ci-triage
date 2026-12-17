@@ -1,0 +1,32 @@
+name: 'CI Triage — Clustering echecs CI'
+description: 'Parse JUnit XML, normalise messages erreur, cluster par cause racine probable, sortie tableau + JSON + SARIF 2.1'
+author: 'Genesis (GEPPI)'
+branding:
+  icon: 'filter'
+  color: 'blue'
+inputs:
+  junit-file:
+    description: 'Chemin vers le fichier JUnit XML'
+    required: true
+  output-format:
+    description: 'Format sortie : table, json, sarif, all'
+    required: false
+    default: 'all'
+  fail-on-new-clusters:
+    description: 'Exit code 1 si nouveaux clusters vs baseline'
+    required: false
+    default: 'false'
+  baseline-path:
+    description: 'Chemin baseline pour mode gate'
+    required: false
+    default: '.ci-triage/baseline.json'
+outputs:
+  clusters-count:
+    description: 'Nombre de clusters detectes'
+  total-failures:
+    description: 'Nombre total echecs'
+  sarif-file:
+    description: 'Chemin fichier SARIF genere'
+runs:
+  using: 'node20'
+  main: 'dist/index.js'

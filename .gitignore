@@ -1,0 +1,8 @@
+node_modules/
+ci-triage-results.sarif
+.ci-triage/
+*.log
+.DS_Store
+test-action.js
+test-action.sh
+src/
