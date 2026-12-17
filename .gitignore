@@ -6,3 +6,4 @@ ci-triage-results.sarif
 test-action.js
 test-action.sh
 src/
+.env
