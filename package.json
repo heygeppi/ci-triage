@@ -1,5 +1,39 @@
 {
-  "dependencies": {
+  "name": "ci-log-triage",
+  "version": "0.1.0",
+  "description": "Parse JUnit XML, cluster CI failures by root cause, output table + JSON + SARIF 2.1. Zero-dependency, deterministic, offline-only.",
+  "keywords": [
+    "ci",
+    "failure",
+    "triage",
+    "clustering",
+    "junit",
+    "root-cause",
+    "github-actions",
+    "sarif"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/heygeppi/ci-triage"
+  },
+  "main": "dist/index.js",
+  "bin": {
+    "ci-triage": "ci-triage.js"
+  },
+  "files": [
+    "dist/",
+    "ci-triage.js",
+    "action.yml"
+  ],
+  "scripts": {
+    "test": "node test-action.js && node test-gate-local.js",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
     "@actions/core": "^1.10.1"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }
